@@ -1,76 +1,36 @@
-"""Fast integrity checks for the public reproducibility archive."""
-
-from __future__ import annotations
-
-import csv
-import hashlib
-import json
+"""Check frozen results in a temporary folder without running the benchmarks."""
+import sys, shutil, tempfile, subprocess, hashlib, zipfile, os
 from pathlib import Path
-
-
-ROOT = Path(__file__).resolve().parent
-
-
-def read_json(path: Path):
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-def row_count(path: Path) -> int:
-    with path.open(newline="", encoding="utf-8") as stream:
-        return sum(1 for _ in csv.DictReader(stream))
-
-
-def check_study(
-    directory: str,
-    manifest_rel: str,
-    results_rel: str,
-    expected_instances: int,
-    expected_timing_rows: int,
-    expected_memory_rows: int,
-) -> None:
-    base = ROOT / directory
-    manifest_path = base / manifest_rel
-    manifest = read_json(manifest_path)
-    assert len(manifest["instances"]) == expected_instances
-
-    missing = [item["path"] for item in manifest["instances"] if not (base / item["path"]).is_file()]
-    assert not missing, f"missing instance files: {missing[:3]}"
-
-    results = base / results_rel
-    assert row_count(results / "timing_raw.csv") == expected_timing_rows
-    assert row_count(results / "timing_raw_memory.csv") == expected_memory_rows
-
-    config = read_json(results / "run_config.json")
-    public_hash = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
-    assert config["manifest_sha256"] == public_hash
-
-    checks = read_json(results / "summary" / "analysis_checks.json")
-    assert checks["timing_rows"] == expected_timing_rows
-    assert checks["cases"] == expected_instances
-    assert checks["inconsistent_repetition_digests"] == 0
-    assert checks["fully_unsolved_cases"] == 0
-
-
-def main() -> None:
-    check_study(
-        "fixed_d",
-        "study/fixed_d_complete/manifest.json",
-        "results/fixed_d_final",
-        expected_instances=94,
-        expected_timing_rows=1410,
-        expected_memory_rows=470,
-    )
-    check_study(
-        "all_demand",
-        "study/all_demand_final/manifest.json",
-        "results/all_demand_final",
-        expected_instances=37,
-        expected_timing_rows=444,
-        expected_memory_rows=148,
-    )
-    print("release integrity checks passed")
-
-
-if __name__ == "__main__":
-    main()
-
+root = Path(__file__).resolve().parent
+if not __debug__:
+    raise SystemExit("Run with Python assertions enabled.")
+data = root / "benchmark_data.zip"
+if hashlib.sha256(data.read_bytes()).hexdigest() != "6c18c3098a17c41f3184e8068445bd4fe24fc4a93f8cb9daf49195447492776c":
+    raise SystemExit("The benchmark archive has changed.")
+with tempfile.TemporaryDirectory() as tmp:
+    dest = Path(tmp)
+    for name in ("Networks.csv","Arcs.csv","verify_tables.py","corpus/corpus_metadata.csv"):
+        (dest/name).parent.mkdir(exist_ok=True)
+        shutil.copyfile(root/name, dest/name)
+    for name in ("fixed_d","all_demand"):
+        for path in (root/name).rglob("*.py"):
+            if "results" in path.parts:
+                continue
+            target = dest/path.relative_to(root)
+            target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(path,target)
+    with zipfile.ZipFile(data) as z:
+        z.extractall(dest)
+    subprocess.run([sys.executable, str(dest/"verify_tables.py")],check=True,
+                   env=dict(os.environ,MPLBACKEND="Agg"))
+    import pandas as pd
+    for name in ["fixed_d/overall.csv","fixed_d/by_structure.csv","fixed_d/phase_percentages.csv",
+                 "fixed_d/fixed_d_medians.csv","fixed_d/profile_counts.csv","fixed_d/case_details.csv",
+                 "all_demand/phase_percentages.csv","all_demand/primary_summary.csv",
+                 "all_demand/paired_ratios.csv","all_demand/repeated_by_demand.csv",
+                 "all_demand/diagnostic_only.csv","all_demand/case_summary.csv"]:
+        check=dest/name
+        if not check.exists():
+            check=dest/"all_demand/observations"/check.name
+        pd.testing.assert_frame_equal(pd.read_csv(root/name), pd.read_csv(check),check_exact=False,rtol=1e-9,atol=1e-10)
+print("Release verification passed.")

@@ -1,34 +1,28 @@
-# Release provenance
+# Benchmark provenance
 
-This public-release tree combines the final experiment packages and the exact
-result archives supplied after execution. The source archive SHA-256 values are:
+The two studies use fixed-demand version 2.0.0-fidelity and all-demand version 2.1.0. The v2.0 name in the all-demand input manifest identifies the unchanged network collection. The run configuration identifies the solver version. The hashed Python files retain their original bytes, including local messages about saving or sending results. No transfer is needed.
 
-| Source archive | SHA-256 |
+The 94 instances collapse to 37 distinct ordered networks when demand is removed. Both terminals and all ordered arcs and capacities must agree. Random directed networks use seeds 20–24 and capacities 3–7. Abilene, Polska and Nobel-US use bidirected physical links with capacities 1–2 and seeds 40–41. See the [topology provenance](sndlib_native/README.txt). The benchmark uses synthetic capacities and selected terminal pairs. It does not use the original traffic demands. The zero demand in the all-demand JSON files is a placeholder.
+
+## Archived observations
+
+Extract benchmark_data.zip at the repository root to inspect these directories.
+
+| Path | Contents |
 |---|---|
-| `fixed_d_dmp_experiment_v1.2.1_FINAL.zip` | `018000e1a0f32ac305d42faa098d7107770c5fc1209151cbf4aa8a43aebf74e4` |
-| `results_fixed-d_final_v1.2.1.zip` | `6df89cf40b0c28688c764e6523465b32333da47b7a7ad116e4fb2478f5810545` |
-| `fixed_d_complete_v1.2.1.zip` | `ffd97a82a38744d5ee6d808595355d580e6ee58a45e561c07d24570e38459519` |
-| `all_demand_dmp_experiment_v1.1_FINAL.zip` | `d6fb1c9ecf99c2a5fb500f21853f5ecb063dfe234f987a79b1aa79c1cf35fa90` |
-| `all_demand_final_v1.1.zip` | `6d9bb621e03ef8137b9887d54210f969f926c6827aa1bcd9f73580d1da768b17` |
-| `all_demand_final_v1.1(1).zip` | `b87b04ccada65e5561a5335c1cad79a444d9ee38c90c0d30a3396502928f7ee5` |
+| fixed_d/study | Input JSON files and selection manifests |
+| fixed_d/data/fixed_d_final_v2 | Timing and memory CSVs, configuration, validation log and audits |
+| all_demand/study/all_demand_final | Network JSON files, terminal selection and reference results |
+| all_demand/observations | Individual job records, raw CSVs, summaries, validation log and audit |
 
-## Public-release normalization
+The release omits local identifiers, duplicate source snapshots and superseded timings. Archived numerical measurements and digests are unchanged. Counts and digests summarize the sorted output sets. The programs generate the actual vectors during execution. These finite checks do not prove correctness on arbitrary networks.
 
-Only the following nonnumerical changes were made while assembling the public
-repository:
+## Measurement
 
-1. Python cache files were removed.
-2. Machine-specific absolute paths in manifests, configuration files, audits,
-   and CSV `instance_path` fields were changed to repository-relative paths.
-3. The fixed-demand deterministic corpus was regenerated from its archived
-   scripts, seeds, and topology inputs so that all 94 instance JSON files are
-   present in the repository.
-4. Manifest hashes in the public `run_config.json` files were refreshed after
-   path normalization. The hashes recorded during the original runs are
-   retained as `original_run_manifest_sha256`.
-5. Summary files were regenerated from the unchanged numerical observations.
+Fixed-demand timing sums preprocessing, search, mapping, duplicate handling, verification and output. Lin, Forghani-elahabad and Bonani, and Huang include binary-MP generation on each call. Niu and Wu do not require the list. The worker limit is 600 seconds.
 
-No timing, phase, memory, counter, status, output-cardinality, or output-digest
-value was changed. The environment files preserve the hardware and software
-information recorded during the original executions.
+All-demand timing measures the solver call less progress logging, including work between phase timers and finalization. Repeated methods start each level afresh. Each worker receives 1,200 seconds for the entire sweep. Process startup and independent output checks are outside the solver clock but count toward the worker limit. Peak traced Python allocations are measured separately in decimal MB.
 
+## Literature
+
+The descriptive figures use the 101 analytical records in corpus/corpus_metadata.csv. Contextual references, including the paper on performance profiles, are excluded from the corpus plots. The search and screening materials are maintained separately.

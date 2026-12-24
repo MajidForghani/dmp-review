@@ -1,0 +1,102 @@
+bibkey,year,title,controlled_terms
+LinJaneYuan1995,1995,On Reliability Evaluation of a Capacitated-Flow Network in Terms of Minimal Pathsets,path-flow generation; probability evaluation
+Lin1998Noninteger,1998,A New Algorithm to Generate $d$-Minimal Paths in a Multistate Flow Network with Noninteger Arc Capacities,path-flow generation
+Yeh1998Layered,1998,A Revised Layered-Network Algorithm to Search for All $d$-Minpaths of a Limited-Flow Acyclic Network,probability evaluation
+Lin2001NodeFailure,2001,A Simple Algorithm for Reliability Evaluation of a Stochastic-Flow Network with Node Failure,generalized boundaries; probability evaluation
+LinYuan2001Multicommodity,2001,On a Multicommodity Flow Network Reliability Model and Its Application to a Container-Loading Transportation Problem,generalized boundaries; probability evaluation
+Yeh2001UnreliableNodes,2001,A Simple Algorithm to Search for All $d$-MPs with Unreliable Nodes,generalized boundaries
+Yeh2002Verification,2002,A Simple Method to Verify All $d$-Minimal Path Candidates of a Limited-Flow Network and Its Reliability,path-flow generation; verification; probability evaluation
+Lin2003Quickest,2003,Extend the Quickest Path Problem to the System Reliability Evaluation for a Stochastic-Flow Network,probability evaluation
+LinYuan2003,2003,Flow Reliability of a Probabilistic Capacitated-Flow Network in Multiple Node Pairs Case,generalized boundaries; probability evaluation
+Lin2004BudgetNodes,2004,"Reliability of a Stochastic-Flow Network With Unreliable Branches and Nodes, Under Budget Constraints",generalized boundaries; probability evaluation
+Yeh2005WithoutMPs,2005,A Novel Method for the Network Reliability in Terms of Capacitated-Minimum-Paths without Knowing Minimum-Paths in Advance,probability evaluation
+RamirezMarquezCoitTortorella2006,2006,A Generalized Multistate-Based Path Vector Approach to Multistate Two-Terminal Reliability,probability evaluation
+SatitsatianKapur2006,2006,An Algorithm for Lower Reliability Bounds of Multistate Two-Terminal Networks,probability evaluation
+Yeh2007SDP,2007,An Improved Sum-of-Disjoint-Products Technique for the Symbolic Network Reliability Analysis with Known Minimal Paths,path-flow generation; probability evaluation
+ZuoTianHuang2007,2007,An Efficient Method for Reliability Evaluation of Multistate Networks Given All Minimal Path Vectors,path-flow generation; probability evaluation
+JaneLaih2008,2008,A Practical Algorithm for Computing Multi-State Two-Terminal Reliability,probability evaluation
+LinSupplyChain2009,2009,System Reliability Evaluation for a Multistate Supply Chain Network with Failure Nodes Using Minimal Paths,path-flow generation; generalized boundaries; probability evaluation
+JaneLaih2010,2010,A Dynamic Bounding Algorithm for Approximating Multi-State Two-Terminal Reliability,dynamic updating; probability evaluation
+Lin2010KPathsTimeBudget,2010,Calculation of Minimal Capacity Vectors through $k$ Minimal Paths under Budget and Time Constraints,path-flow generation; generalized boundaries
+Lin2010OverallTerminal,2010,Reliability Evaluation for Overall-Terminal Multistate Flow Networks with Bi-Directed Arcs,probability evaluation
+Yeh2011UnreliableBudget,2011,An Improved Method for Multistate Flow Network Reliability with Unreliable Nodes and a Budget Constraint Based on Path Set,generalized boundaries; probability evaluation
+LinYeng2012,2012,Evaluation of Network Reliability for Computer Networks with Multiple Sources,generalized boundaries; probability evaluation
+NiuXu2012Cost,2012,Reliability Evaluation of Multi-State Systems under Cost Consideration,generalized boundaries; probability evaluation
+LinYeng2013,2013,Network Reliability Based Decision of Internet with Multiple Sources and Multiple Sinks,generalized boundaries; probability evaluation
+YehDeterioration2013,2013,Evaluating the Reliability of a Novel Deterioration-Effect Multi-State Flow Network,generalized boundaries; probability evaluation
+LinHuang2014Accuracy,2014,Reliability Evaluation of a Multi-State Network with Multiple Sinks under Individual Accuracy Rate Constraint,generalized boundaries; probability evaluation
+mansourzadeh2014comparative,2014,A Comparative Study of Different Approaches for Finding the Upper Boundary Points in Stochastic-Flow Networks,probability evaluation
+BaiZuoTian2015,2015,Search for All $d$-MPs for All $d$ Levels in Multistate Two-Terminal Networks,probability evaluation
+BaiZuoTian2015RAMS,2015,An Improved $d$-MP Search Algorithm for Multi-State Networks,probability evaluation
+Yeh2015NodeBased,2015,A Novel Node-Based Sequential Implicit Enumeration Method for Finding All $d$-MPs in a Multistate Flow Network,generalized boundaries
+forghani2015ress,2015,An efficient algorithm for the multi-state two separate minimal paths reliability problem with budget constraint,path-flow generation; generalized boundaries; probability evaluation
+ChenLin2016FastEnumeration,2016,Searching for $d$-MPs with Fast Enumeration,probability evaluation
+Lin2016Multicommodity,2016,Reliability Evaluation of a Multicommodity Capacitated-Flow Network in Terms of Minimal Pathsets,path-flow generation; probability evaluation
+LinFlexibleShop2016,2016,Reliability Evaluation of a Multistate Flexible Flow Shop with Stochastic Capacity for Multiple Types of Jobs,generalized boundaries; probability evaluation
+forghani2015ieee,2016,A New Algorithm for Generating All Minimal Vectors for the $ q $ SMPs Reliability Problem With Time and Budget Constraints,generalized boundaries; probability evaluation
+forghani2016amm,2016,An improved algorithm for finding all upper boundary points in a stochastic-flow network,probability evaluation
+ChenTaoBaiZhang2017,2017,Search for $d$-MPs without Duplications in Multistate Two-Terminal Networks,duplicate control
+ForghaniBonani2017,2017,Finding All the Lower Boundary Points in a Multistate Two-Terminal Network,path-flow generation
+LinChen2017MaxFlow,2017,A Maximal Flow Method to Search for $d$-MPs in Stochastic-Flow Networks,probability evaluation
+LinChen2017Merge,2017,A Merge Search Approach to Find Minimal Path Vectors in Multistate Networks,path-flow generation; duplicate control
+NiuGaoSun2017,2017,An Improved Algorithm for Solving All $d$-MPs in Multi-State Networks,probability evaluation
+XuNiuLi2018,2018,Performance Assessment of a Freight Network with Stochastic Capacities,generalized boundaries
+Yeh2018,2018,Fast Algorithm for Searching $d$-MPs for All Possible $d$,probability evaluation
+ZhangShao2018,2018,A Diameter-Constrained Approximation Algorithm of Multistate Two-Terminal Reliability,probability evaluation
+ForghaniKagan2019,2019,Reliability Evaluation of a Stochastic-Flow Network in Terms of Minimal Paths with Budget Constraint,path-flow generation; generalized boundaries; probability evaluation
+ForghaniKaganMahdavi2019Approx,2019,An MP-Based Approximation Algorithm on Reliability Evaluation of Multistate Flow Networks,probability evaluation
+HuangHuangLin2019Heuristic,2019,A Novel Algorithm with Heuristic Rules to Lower Boundary Points Generation for Network Reliability Evaluation,path-flow generation; probability evaluation
+LinChen2019Exact,2019,An Exact Enumeration Method to Find $d$-MPs in Multistate Networks,probability evaluation
+XuNiuLi2019Efficient,2019,Efficient Enumeration of $d$-Minimal Paths in Reliability Evaluation of Multistate Networks,path-flow generation; probability evaluation
+YehZuo2019,2019,A New Subtraction-Based Algorithm for the $d$-MPs for All $d$ Problem,probability evaluation
+forghani2019assa,2019,A simple improved algorithm to find all the lower boundary points in a multiple-node-pair multistate flow network,path-flow generation; generalized boundaries
+ChenLin2020Permutation,2020,A Permutation-and-Backtrack Approach for Reliability Evaluation in Multistate Information Networks,probability evaluation
+HaoYehZuoWang2020,2020,Multi-Distribution Multi-Commodity Multistate Flow Network Model and Its Reliability Evaluation Algorithm,generalized boundaries; probability evaluation
+HeHaoYehEtAl2020Deterioration,2020,Quickest Multistate Flow Networks with the Deterioration Effect,generalized boundaries
+HuangHuangLin2019,2020,A Binding Algorithm of Lower Boundary Points Generation for Network Reliability Evaluation,path-flow generation; duplicate control; probability evaluation
+HuangHuangLin2020MinimalCut,2020,A Novel Minimal Cut-Based Algorithm to Find All Minimal Capacity Vectors for Multi-State Flow Networks,path-flow generation
+LamalemHousniMbarki2020,2020,An Efficient Method to Find All $d$-MPs in Multistate Two-Terminal Networks,probability evaluation
+NiuWanXuDing2020,2020,Finding All Multi-State Minimal Paths of a Multi-State Flow Network via Feasible Circulations,path-flow generation; circulation/decomposition
+XuNiuHe2020,2020,A Minimal Path-Based Method for Computing Multistate Network Reliability,path-flow generation; probability evaluation
+BaiXuChenZhangTao2021,2021,Searching for $d$-MPs for All Level $d$ in Multistate Two-Terminal Networks Without Duplicates,duplicate control; all-level enumeration
+ForghaniChapter2025,2021,Exact Reliability Evaluation of Multistate Flow Networks,probability evaluation
+NiuMaintenance2021,2021,Performance Measure of a Multi-State Flow Network under Reliability and Maintenance Cost Considerations,generalized boundaries; probability evaluation
+NiuRailway2021,2021,Reliability Evaluation of a Multistate Railway Transportation Network from the Perspective of a Travel Agent,generalized boundaries; probability evaluation
+XuNiuSong2021,2021,Computing the Reliability of a Stochastic Distribution Network Subject to Budget Constraint,generalized boundaries; probability evaluation
+ChenLin2022ImprovedMerge,2022,An Improved Merge Search Approach to Evaluate Reliability in Multistate Network Systems,duplicate control; probability evaluation
+HuangChangLin2022,2022,A Multi-State Network to Evaluate Network Reliability with Maximal and Minimal Capacity Vectors by Using Recursive Sum of Disjoint Products,path-flow generation; probability evaluation
+HuangHuangHuangLin2022RealDemand,2022,Flow Generation for Stochastic-Flow Networks with Demands as Real Number,probability evaluation
+LamalemEtAl2022Improved,2022,Evaluating Multi-State Systems Reliability with a New Improved Method,probability evaluation
+LamalemEtAl2022Survey,2022,A Survey on Recent Algorithms for Multi-State System Exact Reliability Evaluation,probability evaluation
+LinChen2022Efficient,2022,An Efficient Searching Method for Minimal Path Vectors in Multi-State Networks,path-flow generation
+NiuHeFu2022,2022,Reliability Assessment of a Multi-State Distribution Network under Cost and Spoilage Considerations,generalized boundaries; probability evaluation
+NiuMultimodal2019,2022,Reliability Evaluation of a Stochastic Multimodal Transport Network under Time and Budget Considerations,generalized boundaries; probability evaluation
+NiuSongXuZhao2022,2022,Efficient Reliability Computation of a Multi-State Flow Network with Cost Constraint,generalized boundaries; probability evaluation
+XuFangBaiZhangTao2022,2022,Search for $d$-MPs Without Duplicates in Two-Terminal Multistate Networks Based on MPs,duplicate control
+XuWuZhangNiu2022Cost,2022,Evaluation Method for Multi-State Network Reliability under Cost Constraint,generalized boundaries; probability evaluation
+Yeh2022DirectAllLevel,2022,Novel Direct Algorithm for Computing Simultaneous All-Level Reliability of Multistate Flow Networks,all-level enumeration; probability evaluation
+YehHuangWu2022Logistics,2022,An Improved $d$-MP Algorithm for Reliability of Logistics Delivery Considering Speed Limit of Different Roads,probability evaluation
+forghani20223,2022,3 The Disjoint Minimal Paths Reliability Problem,path-flow generation; probability evaluation
+forghani2022improvedress,2022,An improved algorithm for reliability evaluation of flow networks,probability evaluation
+ForghaniFrancesquini2023Parallel,2023,Usage of Task and Data Parallelism for Finding the Lower Boundary Vectors in a Stochastic-Flow Network,path-flow generation; parallel/vectorized
+ForghaniFrancesquini2023Vectorization,2023,An Improved Vectorization Algorithm to Solve the $d$-MP Problem,parallel/vectorized
+Huang2023GeneralizedModel,2023,A Generalized Model to Generate $d$-MP for a Multi-State Flow Network,probability evaluation
+Huang2023Nonconservation,2023,A Network Reliability Algorithm for a Stochastic Flow Network with Non-Conservation Flow,probability evaluation
+Kozyra2023Usefulness,2023,"The Usefulness of $(d,b)$-MCs and $(d,b)$-MPs in Network Reliability Evaluation under Delivery or Maintenance Cost Constraints",generalized boundaries; probability evaluation
+NiuWeiXu2023,2023,Computing the Reliability of a Multistate Flow Network with Flow Loss Effect,generalized boundaries; probability evaluation
+NiuZhaoXuZhang2023,2023,Reliability Assessment of a Stochastic-Flow Distribution Network with Carbon Emission Constraint,generalized boundaries; probability evaluation
+Huang2024DynamicConstraints,2024,An Algorithm to Generate All $d$-Lower Boundary Points for a Stochastic Flow Network Using Dynamic Flow Constraints,path-flow generation; dynamic updating
+Kozyra2024Parallel,2024,A Parallel Algorithm for Reliability Assessment of Multi-State Flow Networks Based on Simultaneous Finding of All Multi-State Minimal Paths and Performing State Space Decomposition,path-flow generation; all-level enumeration; direct state space; circulation/decomposition; parallel/vectorized; probability evaluation
+LiuBaiZhangXu2024,2024,All $d$-MPs for All $d$ Level Searching Method for Multistate Network in Resilience Process,dynamic updating
+NiuCaiXu2024AirTransport,2024,Reliability Assessment for a Stochastic Air Transport Network with Multiple Demands,generalized boundaries; probability evaluation
+XuZhouWuNiu2024,2024,Evaluating the Transmission Distance-Constrained Reliability for a Multi-State Flow Network,generalized boundaries; probability evaluation
+Yeh2024HybridIBAT,2024,A New Hybrid Inequality BAT for Comprehensive All-Level $d$-MP Identification Using Minimal Paths in Multistate Flow Network Reliability Analysis,path-flow generation; all-level enumeration; direct state space; probability evaluation
+HaoYeh2025GEMBAT,2025,GE-MBAT: An Efficient Algorithm for Reliability Assessment in Multi-State Flow Networks,direct state space; probability evaluation
+LiuEtAl2025Configuration,2025,A Reliability Evaluation Method for Multi-State Flow Networks Considering Network Configuration Adjustment,dynamic updating; probability evaluation
+NiuYuanXu2025Carrier,2025,Optimal Carrier Selection to Improve Logistics Network Reliability with Delivery Spoilage,generalized boundaries; probability evaluation
+Wu2025Decomposition,2025,A Novel $d$-Flow Network Decomposition Algorithm for Fast Search and Efficient Storage of All $d$-MPs,circulation/decomposition
+ForghaniEtAl2026,2026,Cost-Constrained Reliability Assessment of Multistate Flow Networks with Multiple Sources,generalized boundaries; probability evaluation
+ForghaniFrancesquini2026Chapter,2026,Applying Task and Data Parallelism to the Exact MP-Based Reliability Evaluation Algorithms,parallel/vectorized; probability evaluation
+LiuLiuBaiZuo2026SequentialSSD,2026,A Direct Method for Reliability Assessment of Stochastic Flow Networks Over All Demand Levels via Sequential State-Space Decomposition,all-level enumeration; direct state space; circulation/decomposition; probability evaluation
+XuZengNiu2026Emission,2026,Evaluating the Reliability of a Multi-State Supply Chain Network with Supply Capacity and Transportation Emission Constraints,generalized boundaries; probability evaluation
+XuLiZhangNiu2027,2027,New Algorithm for Computing the Expected Capacity of a Multi-State Flow Network,probability evaluation

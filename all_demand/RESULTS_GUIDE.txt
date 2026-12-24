@@ -1,0 +1,49 @@
+ALL-DEMAND v2.1  |  Results guide
+
+run_config.json     Run settings, software, hardware and SHA-256 hashes.
+manifest.json       Inputs, expected outputs, archived demand numbers and
+                    independent bounded-allocation counts for each level.
+validation_log.txt  Examples, exhaustive checks and diagnostic omissions.
+audit.json          Expected and observed jobs, statuses, agreement checks,
+                    and diagnostic discrepancies kept apart from issues.
+records/            Raw per-job records. The ZIP also contains the input
+                    networks, terminal selection and study source files.
+
+timing_raw.csv      One row per timed job. T_total measures full solver elapsed time
+                    minus checkpoint reporting. phase_sum adds T_pre,
+                    T_search, T_map, T_dup, T_verify and T_output, in seconds.
+                    T_mp_generation and the diagnostic T_seed_dmax are
+                    subcomponents and must not be added again.
+                    wall_total_external includes solver bookkeeping,
+                    per-level reporting and finalization. process_wall_seconds
+                    also includes startup, independent checks and transfer.
+timing_raw_memory.csv
+                    One separate execution per pair. peak_memory_bytes is
+                    the traced Python allocation peak, not process RSS.
+output_by_demand.csv
+                    Counts and digests for every requested demand of each
+                    successful execution. Missing diagnostic levels count
+                    as zero. Output vectors themselves are not stored.
+repeated_by_demand.csv
+                    Completed fixed-demand calls in timing runs, including
+                    any available partial evidence on timeout. A partial
+                    sweep never qualifies as a completed network.
+case_summary.csv    Medians for complete triples, minima, maxima, counters,
+                    output information and traced peaks in decimal MB.
+primary_summary.csv Per-method statistics over complete verified triples.
+                    First-place counts use networks with three successful
+                    timings for each of the five verified methods. Exact
+                    ties credit each tied method. Memory is summarized
+                    separately over verified memory measurements.
+phase_percentages.csv
+                    Median across cases of median phase / median total,
+                    multiplied by 100. Component medians need not sum to 100.
+paired_ratios.csv   Time ratios on the common set, with a second analysis
+                    restricted to cases where Bai took at least 0.01 s.
+                    A ratio above 1 favors the denominator.
+diagnostic_only.csv Literal Yeh-Zuo results. Coverage is the returned count
+                    divided by the reference count. Compare digests too.
+
+Always check audit.json first. Do not use rankings until any audit issues
+are resolved. A timeout is recorded separately and never assigned a
+surrogate time. The full and smoke studies use separate output folders.

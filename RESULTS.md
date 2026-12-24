@@ -1,52 +1,39 @@
-# Principal findings
+# Results for Sections 6.4 and 6.5
 
-These values are taken from the frozen summaries in the repository. Times are
-medians of three isolated complete-pipeline runs unless otherwise indicated.
+Each case contributes the median of three timing runs per method. First place means the lowest such median on that case. The median and mean below summarize case medians in seconds.
 
-## Fixed-demand comparison
+## One demand
 
-- 94 cases, five algorithms, and 1,410 timing observations.
-- Every timed execution completed within the common 600-second limit.
-- All algorithms returned the same output cardinality and cryptographic set
-  digest for every case and repetition.
-- Forghani-elahabad and Bonani (2017) had the smallest overall median time
-  (0.0110 s), the largest number of case wins (48), and the smallest maximum
-  completed time (1.8143 s).
-- Lin et al. (1995) won 26 cases and was particularly competitive on the
-  SNDlib-derived block, but its mean was affected by a difficult random DAG.
-- Wu (2025) was competitive on several acyclic cases but incurred pronounced
-  cyclic-flow and memory costs on bidirected networks.
-- One separate memory-instrumented Lin run reached the 600-second limit; it is
-  retained as a censored memory observation. Its three timing runs completed.
+[Table 12](fixed_d/overall.csv) · [Table 13](fixed_d/by_structure.csv) · [Individual cases](fixed_d/case_details.csv) · [Figure 4](fixed_d/fixed_d_profile_v2.pdf) · [Profile data](fixed_d/fixed_d_medians.csv)
 
-## All-demand comparison
+| Method | First out of 94 | Median | Mean |
+|---|---:|---:|---:|
+| Lin et al. | 43 | 0.0216 | 0.9024 |
+| Forghani-elahabad and Bonani | 38 | 0.0077 | 0.8372 |
+| Huang et al. | 2 | 0.0306 | 1.8085 |
+| Niu et al. | 7 | 0.0643 | 0.5318 |
+| Wu | 4 | 0.4012 | 3.2283 |
 
-- 37 networks, four recorded methods/roles, and 444 timing observations.
-- Bai et al. (2021), Yeh (2018), and repeated Forghani-elahabad--Bonani (2017)
-  completed every run and returned identical boundaries at every demand level.
-- Bai et al. was fastest on 35 of 37 networks. The two Yeh wins occurred on
-  sub-millisecond Abilene-derived cases and are practical ties.
-- Bai's median and geometric-mean speedups over repeated fixed-d solution were
-  5.17 and 5.91. Bai was faster than repetition on every network.
-- Relative to Yeh (2018), Bai's median and geometric-mean speedups were 3.47 and
-  3.11.
-- On the largest case, containing 291,839 vectors over all levels, Bai required
-  3.07 s, repeated fixed-d solution 13.89 s, and Yeh 35.45 s.
-- Yeh generated a median 2.66 times as many additions as Bai. On the largest
-  case, Yeh formed 2,225,726 additions and removed 1,933,902 duplicates, while
-  Bai formed 291,836 additions.
+All 1,410 timing runs and 470 memory runs completed and matched their reference counts and digests. The four groups comprise 30 cyclic, 30 acyclic, 29 SNDlib-derived and five validation cases. Wu led on three acyclic cases and one validation case. Lin led on 17 of the 20 cases with winning times below one millisecond.
 
-## Yeh--Zuo (2019) correctness diagnostic
+## Every positive feasible demand
 
-- The literal recurrence completed 36 of 37 networks and reached the limit on
-  the largest random DAG.
-- It returned the complete boundary on 12 of the 36 completed networks and
-  omitted valid vectors on 24.
-- Across completed networks, it returned 126,264 of the 279,874 vectors in the
-  verified boundaries, an aggregate coverage of 45.1%.
-- Every returned vector passed independent d-MP verification. The observed
-  defect is omission (incompleteness), not the inclusion of invalid vectors.
+[Table 14](all_demand/primary_summary.csv) · [Per-network results](all_demand/case_summary.csv) · [Repeated calls](all_demand/repeated_by_demand.csv) · [Diagnostic](all_demand/diagnostic_only.csv)
 
-These findings describe the controlled Python implementations and tested
-corpus. They are not universal rankings of the underlying algorithmic ideas.
+| Method | First out of 37 | Median | Mean |
+|---|---:|---:|---:|
+| Bai et al. | 20 | 0.0671 | 0.6921 |
+| Yeh | 10 | 0.0719 | 1.3991 |
+| Repeated Lin et al. | 7 | 0.2298 | 6.5229 |
+| Repeated Forghani-elahabad and Bonani | 0 | 0.6294 | 37.6058 |
+| Repeated Niu et al. | 0 | 0.5233 | 4.9451 |
 
+The sweeps represent the most first places, lowest median and lowest mean and maximum, respectively, at fixed demand. All five ranked procedures agreed across all 253 network–demand pairs in 555 timed runs. Repeated Lin led on seven of ten random DAGs. The two shortest median times differed by less than one millisecond on 11 networks.
+
+The literal Yeh–Zuo recurrence missed valid vectors on 24 of 36 completed networks and is excluded from rankings. On the eight-node DAG with seed 22 its three timing runs and one memory run timed out. The memory run for repeated Forghani-elahabad and Bonani also timed out there, leaving 36 observed peaks for that method. No replacement times were assigned.
+
+## Table 15
+
+[One demand](fixed_d/phase_percentages.csv) · [All demands](all_demand/phase_percentages.csv)
+
+All columns after the method identifier are percentages. For each case, divide each median phase time by the median total, then take the median of that ratio across cases. The columns need not sum to 100%. Other_pct measures elapsed work outside the six timers. The diagnostic row covers 36 networks.
